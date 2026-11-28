@@ -1,0 +1,40 @@
+; identity.def - the proxy's own exports, appended to forwarders.def by the Makefile.
+; Everything here is prefixed uwpident_ so it can never collide with a VC runtime name.
+; The tests use these to reach the implementations directly on a Wine whose kernelbase
+; does not export the corresponding function at all (Wine 9.0 lacks GetCurrentPackageInfo).
+uwpident_is_hooked = ui_is_hooked
+uwpident_has_identity = ui_has_identity
+uwpident_GetCurrentPackageInfo = ui_GetCurrentPackageInfo
+uwpident_GetCurrentPackageFullName = ui_GetCurrentPackageFullName
+uwpident_GetCurrentPackageFamilyName = ui_GetCurrentPackageFamilyName
+uwpident_GetCurrentPackagePath = ui_GetCurrentPackagePath
+uwpident_GetCurrentPackageId = ui_GetCurrentPackageId
+uwpident_GetCurrentApplicationUserModelId = ui_GetCurrentApplicationUserModelId
+uwpident_GetPackageFullName = ui_GetPackageFullName
+uwpident_GetPackageFamilyName = ui_GetPackageFamilyName
+uwpident_GetApplicationUserModelId = ui_GetApplicationUserModelId
+uwpident_GetPackageId = ui_GetPackageId
+uwpident_GetPackagePath = ui_GetPackagePath
+uwpident_GetPackagePathByFullName = ui_GetPackagePathByFullName
+uwpident_GetStagedPackagePathByFullName = ui_GetStagedPackagePathByFullName
+uwpident_OpenPackageInfoByFullName = ui_OpenPackageInfoByFullName
+uwpident_GetPackageInfo = ui_GetPackageInfo
+uwpident_ClosePackageInfo = ui_ClosePackageInfo
+uwpident_GetPackagesByPackageFamily = ui_GetPackagesByPackageFamily
+uwpident_FindPackagesByPackageFamily = ui_FindPackagesByPackageFamily
+uwpident_PackageFamilyNameFromFullName = ui_PackageFamilyNameFromFullName
+uwpident_PackageFamilyNameFromId = ui_PackageFamilyNameFromId
+uwpident_PackageNameAndPublisherIdFromFamilyName = ui_PackageNameAndPublisherIdFromFamilyName
+uwpident_FormatApplicationUserModelId = ui_FormatApplicationUserModelId
+uwpident_ParseApplicationUserModelId = ui_ParseApplicationUserModelId
+uwpident_AppPolicyGetWindowingModel = ui_AppPolicyGetWindowingModel
+uwpident_AppPolicyGetThreadInitializationType = ui_AppPolicyGetThreadInitializationType
+uwpident_AppPolicyGetProcessTerminationMethod = ui_AppPolicyGetProcessTerminationMethod
+uwpident_AppPolicyGetShowDeveloperDiagnostic = ui_AppPolicyGetShowDeveloperDiagnostic
+uwpident_AppPolicyGetLifecycleManagement = ui_AppPolicyGetLifecycleManagement
+uwpident_AppPolicyGetCreateFileAccess = ui_AppPolicyGetCreateFileAccess
+uwpident_AppPolicyGetClrCompat = ui_AppPolicyGetClrCompat
+; for uwpshim.dll and dxgi.dll: one log file for the whole game (identity.c), and a look at the
+; modules loaded since (activation.c), after uwpshim.dll loads one of the game's own DLLs
+uwpshim_log_write = uwpshim_log_write
+uwpshim_patch_now = uwpshim_patch_now

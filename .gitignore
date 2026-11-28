@@ -1,0 +1,18 @@
+# builds
+shim/build/
+dist/
+__pycache__/
+*.pyc
+
+# what the server, the setup and the game write while you play - yours, not the project's
+players.json
+xbox_live.json
+Join code.txt
+Address for friends.txt
+uwpshim.log
+uwpshim*.log
+*.log
+
+# Microsoft's runtime files: never part of this repository
+*_app.dll
+*.zip

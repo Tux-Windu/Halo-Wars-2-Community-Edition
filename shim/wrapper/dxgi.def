@@ -1,0 +1,18 @@
+; uwpdxgi - exports of the dxgi.dll wrapper, all implemented in dxgi_wrapper.cpp.
+; CreateDXGIFactory/1/2 hand back a proxy factory (CreateSwapChainForCoreWindow); the others call
+; the real DLL's (UWPSHIM_DXGI_REAL, dxgi_real.dll beside this one, or the system's dxgi.dll):
+;   DXGIDeclareAdapterRemovalSupport, DXGIGetDebugInterface1 - DXVK's and Microsoft's dxgi.dll
+;   DXGID3D10CreateDevice, DXGID3D10RegisterLayers           - Wine's builtin dxgi.dll, imported
+;     by Wine's builtin d3d11.dll (when Wine's DXGI is the real one)
+; No forwarders: a forwarder to dxgi_real.dll needs a file of that name, and a game folder on
+; Windows (or under Proton without a launcher that adds one) has none.
+; Ordinals 9/10/11/16/17 are the ones DXVK's dxgi.def uses.
+LIBRARY dxgi.dll
+EXPORTS
+    CreateDXGIFactory @9
+    CreateDXGIFactory1 @10
+    CreateDXGIFactory2 @11
+    DXGIDeclareAdapterRemovalSupport @16
+    DXGIGetDebugInterface1 @17
+    DXGID3D10CreateDevice
+    DXGID3D10RegisterLayers
