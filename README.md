@@ -5,6 +5,8 @@ Halo Wars 2's PC multiplayer alive without Microsoft. It replaces the Xbox Live 
 needs with a server you host yourself, so friends can party up, invite and play matches with no
 Microsoft account or Xbox Live.
 
+This will also work with co-op campaign and firefight.
+
 This is not the game. No game files are included, so you need your own copy of Halo Wars 2.
 
 ## How to use it
