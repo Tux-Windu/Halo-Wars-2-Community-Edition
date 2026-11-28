@@ -16,7 +16,7 @@ This is not the game. No game files are included, so you need your own copy of H
    3 to type the host's join code.
 4. Copy everything in the Game files folder into your Halo Wars 2 folder, the one with
    HaloWars2_WinAppDX12Final.exe in it. Replace the files when asked.
-5. Start the game. On Linux, start it with Proton (GE Proton). The host starts first, then
+5. Start the game. On Linux, start it with Proton (GE Proton) like you would any other game. The host starts first, then
    invites friends from the game's menu.
 
 Hosting for friends over the internet? The [README for hosts](docs/hosts.md) explains the router
