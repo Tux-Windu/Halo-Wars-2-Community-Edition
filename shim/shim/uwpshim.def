@@ -1,0 +1,11 @@
+LIBRARY uwpshim.dll
+EXPORTS
+    DllGetActivationFactory
+    DllCanUnloadNow
+    DllGetClassObject
+    uwpshim_RoGetActivationFactory
+    uwpshim_RoActivateInstance
+    uwpshim_CoCreateInstance
+    uwpshim_CoCreateInstanceEx
+    uwpshim_CoCreateInstanceFromApp
+    uwpshim_CoGetClassObject
