@@ -1,6 +1,7 @@
 @echo off
 rem Halo Wars 2 CE - setup for Windows: your name and the server, written into
-rem "Game files\xbox_live.json". Run it again any time to change them.
+rem "Game files\xbox_live.json", and whether you own the DLC, written into
+rem "Game files\store_products.txt". Run it again any time to change them.
 setlocal EnableExtensions EnableDelayedExpansion
 title Halo Wars 2 CE - setup
 set "FILES=%~dp0Game files"
@@ -171,6 +172,8 @@ if defined LEFT (
 if "!SERVER::=!"=="!SERVER!" set "SERVER=!SERVER!:13600"
 
 :write
+call :askdlc
+if errorlevel 1 exit /b 1
 rem (errorlevel back to 0 first: an empty answer, or a check above, leaves it set - then only
 rem the file not being written sets it below)
 ver > nul
@@ -185,8 +188,15 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
+call :dlcfile
+if errorlevel 1 (
+    echo Couldn't change "%FILES%\store_products.txt". Keep everything from the zip together.
+    pause
+    exit /b 1
+)
 echo.
 echo Done: you're "!NAME!", playing on !SERVER!.
+if "!DLC!"=="1" (echo The DLC is unlocked.) else echo The DLC stays locked.
 if defined CODE (
     echo.
     echo Your join code for friends over the internet:  !CODE!
@@ -228,6 +238,56 @@ echo run this setup again. If your Halo Wars 2 folder already has msvcp140_app.d
 echo vcruntime140_app_orig.dll, you can carry on without them.
 echo.
 exit /b 0
+
+rem whether they own the DLC, in DLC: 1 (yes) or 0 (no)
+:askdlc
+echo.
+echo Do you own the Halo Wars 2 DLC? That's the Season Pass and Awakening the Nightmare,
+echo or the Complete or Ultimate Edition, which have them.
+echo   y = yes, unlock it all
+echo   n = no
+:askdlc_again
+set "ANSWER="
+set /p "ANSWER=Type y or n: "
+if not defined ANSWER call :empty && goto askdlc_again
+if not defined ANSWER exit /b 1
+set /a EMPTY=0
+set "ANSWER=!ANSWER: =!"
+if /i "!ANSWER!"=="y" set "DLC=1" & exit /b 0
+if /i "!ANSWER!"=="yes" set "DLC=1" & exit /b 0
+if /i "!ANSWER!"=="n" set "DLC=0" & exit /b 0
+if /i "!ANSWER!"=="no" set "DLC=0" & exit /b 0
+goto askdlc_again
+
+rem the DLC: Owned on the Complete Edition lines of "Game files\store_products.txt" (its
+rem "# --- Complete Edition" part, up to the next "# ---") set to DLC, each line as it was apart
+rem from that. The new copy replaces the file only with every line in it. (The file has no empty
+rem lines: for /f would leave them out, and echo would print "ECHO is off." for one.)
+:dlcfile
+set "STORE=%FILES%\store_products.txt"
+if not exist "%STORE%" exit /b 1
+if exist "%STORE%.new" del "%STORE%.new"
+set "PART="
+set /a LINES=0, COPIED=0
+for /f "usebackq delims=" %%l in ("%STORE%") do (
+    set "L=%%l"
+    if "!L:~0,5!"=="# ---" set "PART="
+    if "!L:~0,22!"=="# --- Complete Edition" set "PART=1"
+    if defined PART if not "!L:~0,1!"=="#" (
+        if "!DLC!"=="1" set "L=!L:| 0 |=| 1 |!"
+        if "!DLC!"=="0" set "L=!L:| 1 |=| 0 |!"
+    )
+    >>"%STORE%.new" echo !L!
+    set /a LINES+=1
+)
+if !LINES!==0 exit /b 1
+if exist "%STORE%.new" for /f "usebackq delims=" %%l in ("%STORE%.new") do set /a COPIED+=1
+if not !COPIED!==!LINES! (
+    if exist "%STORE%.new" del "%STORE%.new"
+    exit /b 1
+)
+move /y "%STORE%.new" "%STORE%" > nul
+exit /b
 
 rem server number %1 of those found: its line in the list
 :showfound

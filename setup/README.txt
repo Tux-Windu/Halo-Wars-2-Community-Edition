@@ -17,9 +17,12 @@ FRIENDS
 To run the setup:  Windows - double-click setup-windows.bat
                    Linux   - open a terminal in this folder and type: bash setup-linux.sh
 
-The game also needs Microsoft's runtime files beside it. They're Microsoft's, so they aren't
-in this zip: on Windows, the setup copies them from your Windows into "Game files". On Linux,
-the setup says where to get them.
+The setup also asks if you own the DLC: the Season Pass and Awakening the Nightmare, which
+the Complete and Ultimate Editions have. Type y and all of it is unlocked in the game. Run the
+setup again any time to change your answers, then copy "Game files" over again.
+
+The game also needs Microsoft's runtime files beside it. If "Game files" doesn't have them,
+the setup on Windows copies them from your Windows, and the setup on Linux says where to get them.
 
 On Linux, start the game with Proton (GE-Proton).
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Halo Wars 2 CE - setup for Linux: your name and the server, written into
-# "Game files/xbox_live.json". Run it again any time to change them.
+# "Game files/xbox_live.json", and whether you own the DLC, written into
+# "Game files/store_products.txt". Run it again any time to change them.
 export LC_ALL=C
 cd "$(dirname "$0")" || exit 1
 files="Game files"
@@ -200,11 +201,39 @@ while :; do
     fi
 done
 
+echo
+echo 'Do you own the Halo Wars 2 DLC? That'"'"'s the Season Pass and Awakening the Nightmare,'
+echo 'or the Complete or Ultimate Edition, which have them.'
+echo '  y = yes, unlock it all'
+echo '  n = no'
+while :; do
+    read -r -p 'Type y or n: ' answer || exit 1
+    answer="${answer// /}"
+    case "${answer,,}" in
+        y|yes) dlc=1; break ;;
+        n|no) dlc=0; break ;;
+    esac
+done
+
 if ! printf '{\n    "gamertag": "%s",\n    "server": "%s"\n}\n' "$name" "$server" > "$files/xbox_live.json"; then
     echo "Couldn't write $files/xbox_live.json."; exit 1
 fi
+# The DLC: Owned on the Complete Edition lines of store_products.txt (the "# --- Complete
+# Edition" part, up to the next "# ---"), 1 or 0 - each line as it was apart from that
+store="$files/store_products.txt"
+if [ ! -f "$store" ]; then
+    echo "$store isn't there, so the DLC can't be set. Keep everything from the zip together."; exit 1
+fi
+if ! awk -v own="$dlc" '
+        /^# ---/ { part = ($0 ~ /^# --- Complete Edition/) }
+        part && !/^[ \t]*#/ { sub(/\| *[01] *\|/, "| " own " |") }
+        { print }' "$store" > "$store.new" || ! mv -f "$store.new" "$store"; then
+    rm -f "$store.new"
+    echo "Couldn't change $store."; exit 1
+fi
 echo
 echo "Done: you're \"$name\", playing on $server."
+if [ "$dlc" = 1 ]; then echo 'The DLC is unlocked.'; else echo 'The DLC stays locked.'; fi
 if [ -n "$code" ]; then
     echo
     echo "Your join code for friends over the internet:  $code"

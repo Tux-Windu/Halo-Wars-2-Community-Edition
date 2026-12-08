@@ -15,7 +15,9 @@ This is not the game. No game files are included, so you need your own copy of H
 2. Run the setup. On Windows, double click setup-windows.bat. On Linux, open a terminal in the
    folder and type: bash setup-linux.sh
 3. Type your name, then choose 1 if you're hosting, 2 to find the host on your home network, or
-   3 to type the host's join code.
+   3 to type the host's join code. Then say if you own the DLC (the Season Pass and Awakening
+   the Nightmare, which the Complete and Ultimate Editions have). Type y and all of it is
+   unlocked in the game.
 4. Copy everything in the Game files folder into your Halo Wars 2 folder, the one with
    HaloWars2_WinAppDX12Final.exe in it. Replace the files when asked.
 5. Start the game. On Linux, start it with Proton (GE Proton) like you would any other game. The host starts first, then

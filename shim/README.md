@@ -21,8 +21,10 @@ same files work in any game folder, with no registry entries.
 The game folder needs: the three DLLs; Microsoft's VC++ `_app` runtime (`msvcp140_app.dll`,
 `vccorlib140_app.dll`, `concrt140_app.dll`, `vcruntime140_1_app.dll` and, renamed,
 `vcruntime140_app_orig.dll`) - Microsoft's files, not in this repository: the Windows setup
-copies them from the `Microsoft.VCLibs.140.00` package Windows already has; and an
-`xbox_live.json` (your name and the server), which the setup writes.
+copies them from the `Microsoft.VCLibs.140.00` package Windows already has; an
+`xbox_live.json` (your name and the server), which the setup writes; and `store_products.txt`
+(the add-ons the shim's Store answers for), whose Complete Edition lines the setup marks as
+owned when you say you own the DLC.
 
 Under Proton with DXVK (its default), the `dxgi.dll` beside the game is used by itself. Under
 plain Wine, start the game with `WINEDLLOVERRIDES="dxgi=n,b"`.
@@ -43,7 +45,8 @@ A release zip, from the top of the repository (needs `x86_64-w64-mingw32-strip` 
     python3 tools/make-release.py   # -> dist/Halo Wars 2 CE.zip, dist/SHA256SUMS.txt
 
 A zip built this way has no Microsoft runtime files: the Windows setup copies them from the
-`Microsoft.VCLibs.140.00` package Windows already has.
+`Microsoft.VCLibs.140.00` package Windows already has. To put them in the zip, as the GitHub
+release has them, give the folder they're in: `--runtime FOLDER`.
 
 What it can't do yet: real Xbox Live services (the game gets a local profile and treats itself
 as offline, apart from what your own server answers), controllers through the Gamepad class,

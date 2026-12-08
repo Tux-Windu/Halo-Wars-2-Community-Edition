@@ -1,0 +1,57 @@
+# store_products.txt - what the shim's Store answers for Halo Wars 2.
+# One product per line:  StoreId | InAppOfferToken | Kind | Owned | Price | Title
+#   StoreId          the Microsoft Store product id
+#   InAppOfferToken  the game's own name for the add-on (what the game checks)
+#   Kind             Durable or Consumable
+#   Owned            1 = reported as owned (an active add-on licence), 0 = not owned
+#   Price            shown if the game lists the product; empty = free
+# Lines starting with # are ignored.
+#
+# The setup asks whether you own the DLC, and sets Owned on the Complete Edition lines to match
+# (1 if you do, 0 if you don't): Halo Wars 2: Complete Edition is the base game, the Season Pass
+# and Awakening the Nightmare. Run the setup again to change it. The free add-ons are always
+# owned; what's sold separately is never.
+# (No empty lines in this file: the Windows setup would leave them out when it rewrites it.)
+#
+# --- Complete Edition content ---
+9NBLGGH4080X | SeasonPassDurable   | Durable | 0 |        | Halo Wars 2: Season Pass
+9NBLGGH4TXWT | 9NBLGGH4TXWT        | Durable | 0 |        | Halo Wars 2 Season Pass
+9NBLGGH4TQDD | Hollywood           | Durable | 0 |        | Halo Wars 2: Awakening the Nightmare
+9NBLGGH4TQQN | Mini Campaign       | Durable | 0 |        | Operation: Spearbreaker
+9NBLGGH4TQN8 | DLC Leader 1        | Durable | 0 |        | Kinsano Leader Pack
+9NBLGGH4TQNR | DLC Leader 2        | Durable | 0 |        | Colony Leader Pack
+9NBLGGH4TQPL | DLC Leader 3        | Durable | 0 |        | Sergeant Johnson Leader Pack
+9NBLGGH4TQMZ | DLC Leader 4        | Durable | 0 |        | The Arbiter Leader Pack
+9NBLGGH4TQQP | DLC Leader 5        | Durable | 0 |        | Commander Jerome Leader Pack
+9NBLGGH4TQR4 | DLC Leader 6        | Durable | 0 |        | Serina Leader Pack
+9NBLGGH4TQDG | DLC Leader 7        | Durable | 0 |        | YapYap THE DESTROYER Leader Pack
+#
+# --- free for everyone ---
+9NBLGGH4TQPB | Pre-Order Leader 1  | Durable | 1 |        | Forge Leader Pack
+9NBLGGH41BSB | IsabelDurable       | Durable | 1 |        | Halo Wars 2 - Isabel Pack
+9MXF8DF8MR31 | CutterDurable       | Durable | 1 |        | Cutter Pack
+9NB00M1NWVNM | ShipmasterDurable   | Durable | 1 |        | Shipmaster Pack
+9P63JK1H5NSF | AndersDurable       | Durable | 1 |        | Professor Anders Pack
+9NN3FVSHNN4M | AtrioxPack          | Durable | 1 |        | Atriox Pack
+9PGWQG5PZD8T | DecimusPack         | Durable | 1 |        | Decimus Pack
+9NBLGGH4SX97 | EP1 Entitlement     | Durable | 1 |        | Welcome to the Ark
+9MTL367FGPBN | UNSCCamoSkin        | Durable | 1 |        | UNSC Camo Skin
+9P7DRGGKR3TQ | BanishedPearWhiteSkin | Durable | 1 |      | Banished Pearl-White Skin
+9NPWHRLZWPV6 | SingleStandardBlitzPack | Durable | 1 |    | Halo Wars 2 Blitz Pack
+#
+# --- sold separately, not part of the Complete Edition ---
+9NBLGGH51RGN | CustomPaintJobs     | Durable | 0 | $2.99  | Halo Wars 2: Custom WarPaint
+9MWQ6V212KX0 | 9MWQ6V212KX0        | Durable | 0 | $9.99  | Halo Wars 2: Icons of War
+9NTXGDGX1W66 | 9NTXGDGX1W66        | Durable | 0 | $9.99  | Halo Wars 2: Serina & Spearbreaker Bundle
+9P24J9DS7DM7 | StandardBlitzPackPrimo | Durable | 0 |     | Prima Guide Blitz Pack
+9NBLGGH52XVL | BulldogPlaceholderEntitlement | Durable | 0 | | Halo Wars Definitive Edition
+#
+# --- Blitz card packs (consumables bought with real money; the Store is not reachable, so never owned) ---
+9N5X0NPXXHHF | SingleBlitzPackConsumable | Consumable | 0 |       | Halo Wars 2: Blitz Pack
+9NBLGGH405V0 | ShieldPack          | Consumable | 0 |        | Shield Pack
+9NBLGGH405VH | StrikePack          | Consumable | 0 |        | Strike Pack
+9NBLGGH4TV82 | SmallBundle         | Consumable | 0 | $2.99  | Halo Wars 2: 3 Blitz Packs
+9NBLGGH4TV3R | MediumBundle        | Consumable | 0 | $8.99  | Halo Wars 2: 9 Blitz Packs + 1 Free
+9NBLGGH4TV8H | LargeBundle         | Consumable | 0 | $19.99 | Halo Wars 2: 20 Blitz Packs + 3 Free
+9NBLGGH4TV8F | ValueBundle         | Consumable | 0 | $39.99 | Halo Wars 2: 40 Blitz Packs + 7 Free
+9NBLGGH4TV0N | BulkBuyBundle       | Consumable | 0 | $99.99 | Halo Wars 2: 100 Blitz Packs + 35 Free
