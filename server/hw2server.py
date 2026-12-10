@@ -62,7 +62,7 @@ from urllib.parse import urlsplit, parse_qs, urljoin
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
-VERSION = "0.28"
+VERSION = "0.29"
 LOG_LOCK = threading.Lock()
 LOG_FILE = None
 
@@ -975,9 +975,13 @@ def achievements(req, m):
 
 
 # the servers the game measures its ping to before hosting (it picks the best "datacenter"):
-# just this one, pinged on UDP port 3075 (QosEcho answers)
+# just this one, pinged on UDP port 3075 (QosEcho answers).
+# The name needs capitals in it. The squad's host asks for a relay a few seconds after making the
+# squad, at the location it picked, which it writes in lower case ("Allocating server ... at
+# hw2 server"). A name all in lower case ("hw2server") is the same as the squad's relaylocation,
+# and the host never asked, never joined the relay, and friends who joined were alone in the squad.
 QOS_PORT = 3075
-QOS_LOCATION = "hw2server"
+QOS_LOCATION = "HW2 server"
 # Setups looking for a server on their home network ask on the same port: "HW2FIND1" (to everyone
 # on the network, and to each address in turn), and a server answers "HW2HERE1 <port> <name>".
 FIND_ASK, FIND_ANSWER = b"HW2FIND1", b"HW2HERE1"

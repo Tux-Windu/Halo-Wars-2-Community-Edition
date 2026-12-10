@@ -20,11 +20,16 @@ This is not the game. No game files are included, so you need your own copy of H
    unlocked in the game.
 4. Copy everything in the Game files folder into your Halo Wars 2 folder, the one with
    HaloWars2_WinAppDX12Final.exe in it. Replace the files when asked.
-5. Start the game. On Linux, start it with Proton (GE Proton) like you would any other game. The host starts first, then
-   invites friends from the game's menu.
+5. If you're the host, start the server every time, before the game. Open your Halo Wars 2
+   folder, right click in it, choose Open in Terminal, and paste `python3 hw2server.py` on
+   Linux or `py hw2server.py` on Windows. Leave that window open while you play. Friends don't
+   run the server.
+6. Start the game. On Linux, start it with Proton (GE Proton) like you would any other game.
+   The host starts first, then invites friends from the game's menu.
 
-Hosting for friends over the internet? The [README for hosts](docs/hosts.md) explains the router
-part.
+Hosting for friends over the internet? Forward these ports on your router to your computer:
+TCP 13600, UDP 13600-13615 and UDP 3075. If your computer has a firewall, open them there too.
+The [README for hosts](docs/hosts.md) explains more.
 
 ## What you need
 

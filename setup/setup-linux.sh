@@ -113,6 +113,7 @@ while :; do
 done
 
 code=
+hosting=
 while :; do
     echo
     echo 'Where is the game server?'
@@ -123,6 +124,7 @@ while :; do
 
     if [ "$pick" = 1 ]; then
         server=127.0.0.1:13600
+        hosting=1
         echo
         echo 'For friends over the internet: type your public IP to make your join code'
         echo '(search "what is my IP" - use the one with dots), or just press Enter to skip.'
@@ -159,7 +161,7 @@ while :; do
         echo 'Looking for servers on your home network...'
         mapfile -t found < <(find_servers)
         if [ ${#found[@]} -eq 0 ]; then
-            echo 'No server answered. Is the host'"'"'s game running? (Their server starts with it.)'
+            echo 'No server answered. Has the host started their server (hw2server.py)?'
             echo 'You can also choose 3, and type their address or join code.'
             continue
         fi
@@ -242,6 +244,14 @@ fi
 echo
 echo 'Now copy everything in the "Game files" folder into your Halo Wars 2 folder - the one'
 echo 'with HaloWars2_WinAppDX12Final.exe in it - and let it replace the files there.'
+if [ -n "$hosting" ]; then
+    echo
+    echo 'You'"'"'re the host, so start the server every time, before the game. Open a terminal in'
+    echo 'your Halo Wars 2 folder and type:  python3 hw2server.py'
+    echo 'Leave it open while you play. For friends over the internet, forward TCP 13600,'
+    echo 'UDP 13600-13615 and UDP 3075 on your router to this computer ("README for hosts.txt").'
+    echo
+fi
 echo 'Then start the game with Proton (GE-Proton).'
 if [ ! -f "$files/msvcp140_app.dll" ] || [ ! -f "$files/vcruntime140_app_orig.dll" ]; then
     echo

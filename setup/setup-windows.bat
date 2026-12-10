@@ -17,6 +17,7 @@ rem written with 32 symbols that can't be mistaken for each other, and a check s
 rem (hw2server.py makes them the same way). A code with 3 more symbols has a port in it too.
 set "SYMBOLS=23456789ABCDEFGHJKLMNPQRSTUVWXYZ"
 set "CODE="
+set "HOSTING="
 echo.
 echo   Halo Wars 2 CE - setup
 echo   ======================
@@ -69,6 +70,7 @@ goto host
 
 :hosting
 set "SERVER=127.0.0.1:13600"
+set "HOSTING=1"
 echo.
 echo For friends over the internet: type your public IP to make your join code
 echo (search "what is my IP" - use the one with dots), or just press Enter to skip.
@@ -114,7 +116,7 @@ for /f "usebackq tokens=1,2*" %%a in (`powershell -NoProfile -Command "$u=New-Ob
     set "FNAME!FOUND!=%%c"
 )
 if !FOUND!==0 (
-    echo No server answered. Is the host's game running? ^(Their server starts with it.^)
+    echo No server answered. Has the host started their server ^(hw2server.py^)?
     echo You can also choose 3, and type their address or join code.
     goto host
 )
@@ -205,6 +207,14 @@ if defined CODE (
 echo.
 echo Now copy everything in the "Game files" folder into your Halo Wars 2 folder - the one
 echo with HaloWars2_WinAppDX12Final.exe in it - and let it replace the files there.
+if defined HOSTING (
+    echo.
+    echo You're the host, so start the server every time, before the game. Open a terminal in your
+    echo Halo Wars 2 folder ^(right click in it, Open in Terminal^) and type:  py hw2server.py
+    echo Leave it open while you play. For friends over the internet, forward TCP 13600,
+    echo UDP 13600-13615 and UDP 3075 on your router to this computer ^("README for hosts.txt"^).
+    echo.
+)
 echo The "Game files" folder opens now.
 echo.
 start "" explorer "%FILES%"
