@@ -49,3 +49,10 @@ Some internet providers share one public IP between many homes. Then nobody can 
 to your computer, port forwarding or not. You can tell when the internet address on your
 router's status page isn't the one "what is my IP" shows, or it starts with 100.64 to 100.127.
 Ask your provider for a public IP of your own. Many give one free or for a small fee.
+
+## If friends join but the squad keeps breaking
+
+Copy "Game files" into your Halo Wars 2 folder again, with the data folder in it. Its file
+data/startup/pc.winapp.game.cfg has the line that makes the squad leader's game join the
+squad's relay straight away. Without it, the first friend to join ends up leading the squad on
+the relay, and the two games fight over who leads it.

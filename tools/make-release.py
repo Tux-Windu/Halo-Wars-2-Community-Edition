@@ -5,7 +5,8 @@
     python3 tools/make-release.py [--dlls shim/build] [--out dist] [--runtime FOLDER]
 
 The zip has the setups and the READMEs at the top, and "Game files" with the three uwpshim DLLs,
-hw2server.py and store_products.txt - what a player copies into their Halo Wars 2 folder. The
+hw2server.py, store_products.txt and data/startup/pc.winapp.game.cfg (AllocateRelayWhileAlone: the
+squad leader joins its relay straight away) - what a player copies into their Halo Wars 2 folder. The
 DLLs go in stripped (their debug information holds the build machine's folder names).
 Microsoft's runtime files are in it only with --runtime (the folder they're in, as the GitHub
 release has them); without them, the Windows setup copies them from the player's own Windows.
@@ -92,6 +93,10 @@ def main():
             files["Game files/" + d] = (data, False)
         files["Game files/hw2server.py"] = (open(os.path.join(ROOT, "server", "hw2server.py"), "rb").read(), False)
         files["Game files/store_products.txt"] = (store, False)
+        cfg = open(os.path.join(ROOT, "setup", "pc.winapp.game.cfg"), "rb").read().replace(b"\r\n", b"\n")
+        if b"\nAllocateRelayWhileAlone\n" not in b"\n" + cfg:
+            fail("setup/pc.winapp.game.cfg has no AllocateRelayWhileAlone line (the squad leader needs it)")
+        files["Game files/data/startup/pc.winapp.game.cfg"] = (cfg.replace(b"\n", b"\r\n"), False)
         for d in RUNTIME if a.runtime else ():
             files["Game files/" + d] = (open(os.path.join(a.runtime, d), "rb").read(), False)
         bat = open(os.path.join(ROOT, "setup", "setup-windows.bat"), "rb").read().replace(b"\r\n", b"\n")

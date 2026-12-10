@@ -975,11 +975,11 @@ def achievements(req, m):
 
 
 # the servers the game measures its ping to before hosting (it picks the best "datacenter"):
-# just this one, pinged on UDP port 3075 (QosEcho answers).
-# The name needs capitals in it. The squad's host asks for a relay a few seconds after making the
-# squad, at the location it picked, which it writes in lower case ("Allocating server ... at
-# hw2 server"). A name all in lower case ("hw2server") is the same as the squad's relaylocation,
-# and the host never asked, never joined the relay, and friends who joined were alone in the squad.
+# just this one, pinged on UDP port 3075 (QosEcho answers). The squad's leader asks for a relay at
+# the location it picked a few seconds after making the squad ("Allocating server ... at hw2 server")
+# only when AllocateRelayWhileAlone is in its data\startup\pc.winapp.game.cfg (the kit's "Game files"
+# has it). Without it, the leader waits for a second member, who can only join through that relay:
+# the first friend in becomes the relay's arbiter and the two games fight over who leads the squad.
 QOS_PORT = 3075
 QOS_LOCATION = "HW2 server"
 # Setups looking for a server on their home network ask on the same port: "HW2FIND1" (to everyone
